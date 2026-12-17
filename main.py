@@ -7,7 +7,10 @@ two hours late, to entry.txt in the output directory.
 import os
 from pathlib import Path
 
-ENTRY_TEXT = "Boss, my 7 a.m. alarm identified as a lullaby; I'm awake, dressed, and bringing coffee as reparations."
+EXCUSE = "Boss, my 7 a.m. alarm identified as a lullaby; "
+REPARATIONS = "I'm awake, dressed, and bringing coffee as reparations."
+
+ENTRY_TEXT = EXCUSE + REPARATIONS
 
 
 def main() -> None:
