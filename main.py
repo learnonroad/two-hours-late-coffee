@@ -7,16 +7,21 @@ two hours late, to entry.txt in the output directory.
 import os
 from pathlib import Path
 
-EXCUSE = "Boss, my 7 a.m. alarm identified as a lullaby; "
-REPARATIONS = "I'm awake, dressed, and bringing coffee as reparations."
+LULLABY_EXCUSE = "Boss, my 7 a.m. alarm identified as a lullaby; "
+COFFEE_REPARATIONS = "I'm awake, dressed, and bringing coffee as reparations."
 
-ENTRY_TEXT = EXCUSE + REPARATIONS
+PARTS = (LULLABY_EXCUSE, COFFEE_REPARATIONS)
+
+
+def build_entry_text() -> str:
+    """Assemble the boss text from excuse and reparations."""
+    return "".join(PARTS)
 
 
 def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
+    (output_dir / "entry.txt").write_text(build_entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
